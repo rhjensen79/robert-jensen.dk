@@ -1,14 +1,18 @@
 ---
-title: "Build, Publish and host your Docker images on Github Registry"
-serpTitle: "Host Docker Images on GitHub Registry"
+title: "Build, Publish and Host Docker Images on GitHub Container Registry (ghcr.io)"
+serpTitle: "GitHub Docker Registry (ghcr.io) with Actions"
 date: 2023-05-23T12:00:00+01:00
+lastmod: 2026-12-11T12:00:00+01:00
 tags: [docker, github-actions, automation]
 draft: false
 toc: true
 thumbnail: "images/containers.webp"
 images: ["images/containers.webp"]
-description: "How to build, publish and host docker images on Github using Github actions"
+description: "Use GitHub as your Docker registry: build Docker images with GitHub Actions, publish them to GitHub Container Registry (ghcr.io) on every version tag and pull them anywhere."
+slug: "build-publish-and-host-your-docker-images-on-github-registry"
 ---
+> **Updated December 2026:** The workflow in this post is the 2023 version of GitHub's "Publish Docker Container" template, with the action versions pinned at that time. The current template uses newer actions and signs with `cosign sign --yes` (cosign 2 and later) instead of `COSIGN_EXPERIMENTAL`. The latest releases are now `actions/checkout` v7, `docker/build-push-action` v7, `docker/login-action` v4, `docker/metadata-action` v6, `docker/setup-buildx-action` v4 and `sigstore/cosign-installer` v4. For a new repository, start from the template GitHub offers in the Actions tab, and use this post for the overall flow.
+
 ## Intro
 
 The other day, I replied to a tweet from [@ChrisShort](https://twitter.com/ChrisShort) where he mentioned seing that [Github Container registry,](https://github.blog/2020-09-01-introducing-github-container-registry/) was being used more and more.
@@ -288,6 +292,8 @@ When you want a new build, simply commit and push your changes, and then create 
 Note since Github Actions is running in x86 mode, this will not work for ARM based images.
 This is easy to change, and something I recommend doing.
 
+(Update 2026: GitHub now has [arm64 hosted runners](https://github.blog/changelog/2025-08-07-arm64-hosted-runners-for-public-repositories-are-now-generally-available/), free for public repositories, for example `runs-on: ubuntu-24.04-arm`.)
+
 You can also make the workflow more advanced, by adding testing, scanning, signing etc.
 
 For most of these tasks, there already exist Github Action modules, that does this, and they are easy to add.
@@ -297,3 +303,10 @@ But thats for another blog post.
 If you found it usefull, then let me know in the comments below.
 
 Thanks for reading this far.
+
+## Related posts
+
+- [Using GitHub Actions to build containers and host them](/posts/2021/using-github-actions-to-build-containers-and-host-them/)
+- [Using multiple Traefik instances on a single Docker host](/posts/2025/multiple-traefik-instances-single-docker-host/)
+- [Securely exposing services with Traefik and Tailscale](/posts/2025/securely-exposing-services-with-traefik-and-tailscale/)
+- [Docker for almost everything](/posts/2020/docker-for-almost-everything/)

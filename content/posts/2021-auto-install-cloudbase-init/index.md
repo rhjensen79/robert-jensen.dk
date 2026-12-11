@@ -1,14 +1,19 @@
 ---
-title: "Auto Install Cloudbase-Init"
+title: "Auto Install Cloudbase-Init on Windows Templates with Packer"
+serpTitle: "Auto Install Cloudbase-Init with Packer"
 date: 2021-06-03T11:27:40+02:00
+lastmod: 2026-12-11T12:00:00+01:00
 tags: [vmware, vsphere, automation]
 draft: false
 thumbnail: "images/jonathan-hanna-xgdsC0tRsPc-unsplash.webp"
 images: ["images/jonathan-hanna-xgdsC0tRsPc-unsplash.webp"]
 #images: 
 #- "images/jonathan-hanna-xgdsC0tRsPc-unsplash.jpg"
-description: "How to automaticly install Cloudbase-Init onto Windows VM's using packer, with a configuration that works with vSphere and vRealize Automation"
+description: "Install Cloudbase-Init automatically in Windows VM templates with Packer: the config files and PowerShell script that work with vSphere and vRealize Automation (now VCF Automation)."
+slug: "auto-install-cloudbase-init"
 ---
+> **Updated December 2026:** The script below downloads Cloudbase-Init 1.1.2. The latest release is now [1.1.9](https://github.com/cloudbase/cloudbase-init/releases) (`https://github.com/cloudbase/cloudbase-init/releases/download/1.1.9/CloudbaseInitSetup_1_1_9_x64.msi`). I have not tested the config files with that version. Also note that vRealize Automation was renamed VMware Aria Automation in 2023 (version 8.12), and is now VCF Automation in VMware Cloud Foundation 9.
+
 Ever since [vRealize Automation 8](https://www.vmware.com/products/vrealize-automation.html) was released, and we started using [Cloud-Init](https://cloudinit.readthedocs.io/en/latest/#), I have been looking at installing [CloudBase-Init](https://cloudbase.it/cloudbase-init/) for Windows as well, as part of my automated [Packer](https://www.packer.io) template deployment.
 
 While Cloud-Init on Linux, is dead simple to install, the Windows version, has given me a lot of problems.
