@@ -1,15 +1,18 @@
 ---
-title: "Using Multiple Traefik Instances on a Single Docker Host"
-serpTitle: "Multiple Traefik Instances on One Host"
+title: "Using Multiple Traefik Instances on a Single Docker Host (Traefik v3)"
+serpTitle: "Multiple Traefik Instances on One Docker Host"
 date: 2025-03-19T12:00:00+01:00
+lastmod: 2026-12-11T12:00:00+01:00
 tags: [docker, traefik, networking]
 draft: false
 toc: true
 thumbnail: "images/sigmund-EJe6LqEjHpA-unsplash.webp"
 images: ["images/sigmund-EJe6LqEjHpA-unsplash.webp"]
-description: "How to run multiple Traefik instances on the same Docker host and selectively route containers to different proxies using labels"
+description: "Run two Traefik v3 instances on one Docker host, one public and one Tailscale-only, and pick the proxy per container with Docker provider constraints and labels."
 slug: "multiple-traefik-instances-single-docker-host"
 ---
+> **Updated December 2026:** This setup uses the `traefik:3` image, which now gives you Traefik v3.8. The Docker provider `constraints` option used below is still part of the [current Traefik documentation](https://doc.traefik.io/traefik/reference/install-configuration/providers/docker/). Note that `traefik.*` is a reserved label namespace, so the constraint keys must be your own labels, like `proxy` and `tailscale` here.
+
 ## Intro
 
 I've been using [Traefik](https://traefik.io) as my reverse proxy of choice for quite some time. It integrates seamlessly with Docker, automatically discovering containers and creating routes based on labels. This makes it incredibly easy to deploy new services without manual configuration.
@@ -337,6 +340,13 @@ By using simple labels to direct containers to the appropriate proxy, I've creat
 If you're running multiple services with different access requirements, I highly recommend giving this approach a try.
 
 Thanks for reading this far!
+
+## Related posts
+
+- [Securely exposing services with Traefik and Tailscale](/posts/2025/securely-exposing-services-with-traefik-and-tailscale/) (the Tailscale instance in detail)
+- [Secure deployments with Docker, Traefik and Let's Encrypt](/posts/2021/secure-deployments-with-docker-traefik-and-lets-encrypt/)
+- [Build, publish and host Docker images on GitHub Container Registry](/posts/2023/build-publish-and-host-your-docker-images-on-github-registry/)
+- [Running External DNS with Cloudflare on Kubernetes](/posts/2024/external-dns-cloudflare-kubernetes-automation/)
 
 Photo by <a href="https://unsplash.com/@sigmund?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Sigmund</a> on <a href="https://unsplash.com/photos/black-and-silver-computer-ram-stick-EJe6LqEjHpA?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
       

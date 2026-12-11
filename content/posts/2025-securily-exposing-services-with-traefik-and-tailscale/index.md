@@ -1,14 +1,23 @@
 ---
-title: "Securely Exposing Services with Traefik and Tailscale"
-serpTitle: "Expose Services via Traefik and Tailscale"
+title: "Securely Exposing Services with Traefik and Tailscale (Traefik vs Tailscale: Use Both)"
+serpTitle: "Traefik vs Tailscale? Use Both Together"
 date: 2025-03-10T12:00:00+01:00
+lastmod: 2026-12-11T12:00:00+01:00
 tags: [tailscale, traefik, docker, security, networking]
 draft: false
 toc: true
 thumbnail: "images/joshua-sortino-LqKhnDzSF-8-unsplash.webp"
 images: ["images/joshua-sortino-LqKhnDzSF-8-unsplash.webp"]
-description: "Build a secure gateway for self-hosted services with Traefik and Tailscale, plus automatic HTTPS certificates and clean URLs on your private network."
+description: "Traefik vs Tailscale: one is a reverse proxy, the other a private network, and they work best together. Build a secure gateway for self-hosted services with automatic HTTPS and clean URLs."
+slug: "securely-exposing-services-with-traefik-and-tailscale"
+faq:
+  - q: "What is the difference between Traefik and Tailscale?"
+    a: "Tailscale is a mesh VPN that decides which devices can reach a host. Traefik is a reverse proxy that routes requests by hostname to the right container and handles HTTPS certificates. They solve different problems, so they are not alternatives to each other."
+  - q: "Can I use Traefik and Tailscale together?"
+    a: "Yes. Run Traefik in the network namespace of a Tailscale container (network_mode: service:<tailscale-container>), point a wildcard DNS record at the Tailscale node, and let Traefik issue certificates with a DNS challenge. Services are then only reachable from your tailnet, with clean HTTPS URLs."
 ---
+> **Updated December 2026:** Added a short "Traefik vs Tailscale" section, since that is a common question. The setup still uses the `traefik:3` image (now Traefik v3.8) and `ghcr.io/tailscale/tailscale:stable`.
+
 ## Intro
 
 I've been using [Tailscale](https://tailscale.com) for quite some time now, and it's one of those tools that just works. It creates a mesh VPN between my devices, making it easy to access services regardless of where I am.
@@ -23,6 +32,19 @@ I wanted a solution that would:
 4. Be easy to maintain and scale
 
 The solution I found was to combine [Traefik](https://traefik.io) with Tailscale, creating a secure gateway to all my services with clean, custom domain names.
+
+## Traefik vs Tailscale: What Is the Difference?
+
+People often compare Traefik and Tailscale, but they solve different problems:
+
+| | Tailscale | Traefik |
+|---|---|---|
+| What it is | A mesh VPN (built on WireGuard) | A reverse proxy |
+| What it decides | Which devices can reach a host | Which container a request goes to, based on the hostname |
+| Certificates | Not the focus in this setup | Gets Let's Encrypt certificates automatically |
+| Exposure | Private to your tailnet | Can be public or private, depending on where it listens |
+
+So it is not Traefik *or* Tailscale. Tailscale gives me the private network, and Traefik gives me the clean URLs and HTTPS on top of it. That is the setup in this post.
 
 ## The Concept
 
@@ -260,6 +282,7 @@ services:
     networks:
       - tailscale
     labels:
+      - tailscale=true
       - traefik.enable=true
       - traefik.http.routers.homeassistant.rule=Host(`home.ts.robert-jensen.dk`)
       - traefik.http.routers.homeassistant.entrypoints=websecure
@@ -305,6 +328,13 @@ Combining Traefik and Tailscale has given me a secure, convenient way to access 
 If you're already using Tailscale, adding Traefik to the mix is a natural next step to make your self-hosted services more accessible and manageable.
 
 Thanks for reading this far!
+
+## Related posts
+
+- [Using multiple Traefik instances on a single Docker host](/posts/2025/multiple-traefik-instances-single-docker-host/) (a public and a Tailscale-only Traefik side by side)
+- [Secure deployments with Docker, Traefik and Let's Encrypt](/posts/2021/secure-deployments-with-docker-traefik-and-lets-encrypt/)
+- [Running External DNS with Cloudflare on Kubernetes](/posts/2024/external-dns-cloudflare-kubernetes-automation/)
+- [Using GitHub Actions with Tailscale to deploy locally](/posts/2021/github-actions-tailscale-deploy-locally/)
 
 Photo by <a href="https://unsplash.com/@sortino?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Joshua Sortino</a> on <a href="https://unsplash.com/photos/worms-eye-view-photography-of-ceiling-LqKhnDzSF-8?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
       

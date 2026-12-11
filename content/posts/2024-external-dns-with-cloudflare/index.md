@@ -1,15 +1,19 @@
 ---
-title: "Running External DNS with CloudFlare"
+title: "Running External DNS with Cloudflare on Kubernetes (Updated 2026)"
+serpTitle: "External DNS with Cloudflare on Kubernetes"
 date: 2024-05-15T12:00:00+01:00
+lastmod: 2026-12-11T12:00:00+01:00
 tags: [kubernetes, networking, automation]
 draft: false
 toc: true
 thumbnail: "images/brittany-colette-GFLMi4c8XMg-unsplash.webp"
 images: ["images/brittany-colette-GFLMi4c8XMg-unsplash.webp"]
 #image: "images/kelly-sikkema-v9FQR4tbIq8-unsplash.jpg"
-description: "Automate DNS records for Kubernetes services with External DNS and Cloudflare: create an API key, install External DNS and connect it to your cluster."
+description: "Automatic Cloudflare DNS records for Kubernetes services with External DNS: a scoped Cloudflare API token, the Helm install and a LoadBalancer test. Checked against External DNS v0.24 (2026)."
 slug: "external-dns-cloudflare-kubernetes-automation"
 ---
+> **Updated December 2026:** I checked this guide against the current release, ExternalDNS v0.24.0 (Helm chart 1.24.0). The `values.yaml` below, with `provider.name: cloudflare` and the `CF_API_TOKEN` environment variable, still matches the [official Cloudflare tutorial](https://github.com/kubernetes-sigs/external-dns/blob/master/docs/tutorials/cloudflare.md). If you restrict the token to a single zone, the docs say you also need `--zone-id-filter` (in the Helm chart: `extraArgs: ["--zone-id-filter=<your-zone-id>"]`).
+
 ## Update
 
 Just after creating this blog post, I submitted a PR to [https://github.com/kubernetes-sigs/external-dns/](https://github.com/kubernetes-sigs/external-dns/blob/master/docs/tutorials/cloudflare.md) where I added the things I was missing in the documentation.
@@ -195,6 +199,12 @@ For me, is was all about using locked-down tokens, and not the full API access k
 And I had a lot of trial and error, finding a configuration that worked.
 
 Hope you found it useful and can use it to automate your DNS creations. For more Kubernetes automation, you might also find my post on [using GitHub Actions with Tailscale to deploy locally](/posts/2021/github-actions-tailscale-deploy-locally/) helpful.
+
+## Related posts
+
+- [Fix LoadBalancer services not working on a single-node Talos Kubernetes cluster](/posts/2025/fix-loadbalancer-services-not-working-on-single-node-talos-kubernetes-cluster/)
+- [Securely exposing services with Traefik and Tailscale](/posts/2025/securely-exposing-services-with-traefik-and-tailscale/) (uses a Cloudflare DNS challenge for certificates)
+- [Using multiple Traefik instances on a single Docker host](/posts/2025/multiple-traefik-instances-single-docker-host/)
 
 Photo by <a href="https://unsplash.com/@candidbcolette?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Brittany Colette</a> on <a href="https://unsplash.com/photos/persons-holding-book-GFLMi4c8XMg?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
   
