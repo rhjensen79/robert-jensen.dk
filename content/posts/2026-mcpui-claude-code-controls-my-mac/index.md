@@ -15,7 +15,7 @@ categories: ["Projects"]
 
 ## Intro
 
-If you've been on LinkedIn (or any other social media) the last few days, you can't have missed it. OpenAI launched the ability to let your agent see your screen and control your computer, and my feed has been flooded with it ever since.
+If you've been on LinkedIn (or any other social media) the last few days, you can't have missed it. OpenAI launched [Skydive](https://openai.com/index/meet-skydive/), the ability to let your agent see your screen and control your computer, and my feed has been flooded with it ever since.
 
 It looks great. It also requires a subscription.
 
