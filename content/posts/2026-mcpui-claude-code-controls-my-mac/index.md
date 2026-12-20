@@ -1,8 +1,8 @@
 ---
 title: "From DeskDive to MCPUI: Letting Claude Code Control My Mac, My Way"
 serpTitle: "MCPUI: Let Claude Code Control Your Mac"
-date: 2026-12-20T12:00:00+01:00
-draft: true
+date: 2026-12-20T10:00:00+01:00
+draft: false
 description: "OpenAI launched computer control, DeskDive cloned it in Rust within hours, and I built MCPUI, a signed macOS menu-bar app, in about 20 minutes with Claude Code."
 tags: ["ai", "claude", "rust", "macos", "mcp", "side-project"]
 slug: "mcpui-claude-code-controls-my-mac"
@@ -19,7 +19,7 @@ If you've been on LinkedIn (or any other social media) the last few days, you ca
 
 It looks great. It also requires a subscription.
 
-What impressed me more, was what happened next. Just a few hours after the launch, a developer had built his own open source version of it, in Rust. That's [DeskDive](https://github.com/lymvista/DeskDive), and it's a pretty impressive piece of work. One small binary, works on Linux, Windows and macOS, works with any model, and it can be used from Claude Code, Codex, Cursor etc. over MCP.
+What impressed me more, was what happened next. Just a few hours after the launch, a developer had built an open source version of it, in Rust. That's [DeskDive](https://github.com/lymvista/DeskDive), and it's a pretty impressive piece of work. One small binary, works on Linux, Windows and macOS, works with any model, and it can be used from Claude Code, Codex, Cursor etc. over MCP.
 
 So of course I had to try it.
 
