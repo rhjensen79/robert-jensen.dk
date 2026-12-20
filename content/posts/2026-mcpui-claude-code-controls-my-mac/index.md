@@ -7,6 +7,9 @@ description: "OpenAI launched computer control, DeskDive cloned it in Rust withi
 tags: ["ai", "claude", "rust", "macos", "mcp", "side-project"]
 slug: "mcpui-claude-code-controls-my-mac"
 toc: true
+thumbnail: "images/mcpui-hero.webp"
+thumbnailAlt: "A laptop on a dark desk at night with a glowing orange digital hand reaching out of the screen to type on the keyboard"
+images: ["images/mcpui-hero.webp"]
 categories: ["Projects"]
 ---
 
@@ -69,6 +72,34 @@ When you're done, press **Stop**, use the hotkey, or just quit the app. That's i
 
 It's exactly how I wanted it to work. I decide when Claude can use my Mac, I can see when it's on, and I can stop it instantly.
 
+## The menu
+
+Everything lives in one small menu in the menu bar. This is what it looks like:
+
+![The MCPUI menu-bar menu, showing the status "MCPUI — Stopped", Run and Stop, green checkmarks for Accessibility and Screen Recording, the setup command and token options, the activity log, Launch at login and Quit](images/mcpui-menu.webp)
+
+From the top:
+
+- **MCPUI — Stopped / Running**: The current state. When it's running, the menu-bar icon turns red as well, so you can always see when Claude is allowed to control the Mac.
+- **Run**: Opens the local port, so Claude Code can connect and start using the screen, mouse and keyboard.
+- **Stop (⌃⌥⌘S)**: Closes the port completely, and any session with it. The hotkey works from anywhere, which is nice when the mouse is moving on its own and you want it to stop right now.
+- **Accessibility / Screen Recording**: The two macOS permissions the app needs. A ✅ means it's granted. If one shows ❌, click it to go straight to the right page in System Settings. Run stays disabled until both are granted.
+- **Restart MCPUI (after granting)**: macOS only picks up the Screen Recording permission after a restart of the app, so this does it for you.
+- **Copy Claude Code setup command**: Copies the `claude mcp add` command, including the token, to the clipboard. Paste it in a terminal once, and Claude Code knows about MCPUI.
+- **Reset token**: Creates a new token in the Keychain. The old one stops working, so copy the setup command again afterwards.
+- **Recent activity**: The last 10 things the agent did, so you can quickly see what's been going on.
+- **Open activity log**: The full log in `~/Library/Logs/MCPUI/activity.log`. Every action is in there, but never the text it types or what's on the clipboard.
+- **Launch at login**: Starts MCPUI when you log in. It's off by default, and even when it's on, the app always starts in Stop.
+- **Quit MCPUI**: Ends everything.
+
+## Does it work on other Macs?
+
+Yes. This was actually one of my own first questions, since I signed it with my own developer account.
+
+Signing with a Developer ID and notarizing the app with Apple is exactly what makes it work on other Macs. It tells macOS who made the app, and that Apple has scanned it, so Gatekeeper opens it without any warnings. Without it, you'd get the "can't be opened because Apple cannot check it" dialog.
+
+The app is a universal binary, so it runs on both Apple Silicon and Intel Macs. It does need macOS 14 (Sonoma) or newer, because that's where the screenshot API it uses was added. The permissions are given per Mac, so everyone grants Accessibility and Screen Recording on their own machine, and gets their own token.
+
 ## The end result
 
 [MCPUI](https://github.com/12fdk/mcpui) is open source, and you can download the signed DMG from the [releases page](https://github.com/12fdk/mcpui/releases). It's macOS only and built for Claude Code, so if you need Linux, Windows or other agents, go and use [DeskDive](https://github.com/lymvista/DeskDive) instead. Credit where credit is due, it was the inspiration for all of this.
@@ -78,3 +109,5 @@ I'm honestly quite impressed with the result. Not because it's a big or complica
 I've [written before](/posts/2025/vibe-coding-is-the-new-frontpage-and-thats-not-necessarily-bad/) about how AI tooling lowers the cost of building software. This is a good example of what that means in practice. A big company launches a feature behind a subscription. A few hours later someone has built an open source version. And a few hours after that, I have my own version, built exactly the way I like it.
 
 That's a pretty amazing time to be building things.
+
+If you want to try it, or see how it's built, the code is on GitHub: [github.com/12fdk/mcpui](https://github.com/12fdk/mcpui).
